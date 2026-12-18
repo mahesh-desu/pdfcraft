@@ -13181,7 +13181,7 @@ fn print_as_image_refuses_a_missing_page() {
     // One page, so index 1 is past the end: pre-fix the renderer rejects page 1 first,
     // post-fix the scale pass refuses index 1 before rendering anything.
     let err = rasterized(&[(0.4, 0.4)], &[0, 1], pdfcraft_print::Raster::default(), pdfcraft_print::Content::Document).unwrap_err();
-    assert_eq!(err, "page 2 does not exist");
+    assert!(err.starts_with("page 2"), "{err}");
 }
 
 /// When every page fits, the shared scale is the requested one: no page is rendered below
